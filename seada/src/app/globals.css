@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+/* สีธีมหลัก (โทนน้ำทะเล) แก้ที่นี่ที่เดียว */
+@theme {
+  --color-brand: #0369a1;
+  --color-brand-dark: #075985;
+  --color-brand-mid: #0284c7;
+  --color-brand-bright: #0ea5e9;
+  --color-surface: #eff7fc;
+}
+
+
+/* ต้นฉบับเขียนบน Tailwind v3 ซึ่งปุ่มเป็น cursor: pointer */
+@layer base {
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* เงานุ่มและพื้นฐานการกด/โฟกัสที่ใช้ทั้งแอป */
+@theme {
+  --shadow-xs: 0 1px 2px rgb(15 41 66 / 0.04), 0 4px 14px rgb(15 41 66 / 0.05);
+}
+
+@layer base {
+  body {
+    -webkit-tap-highlight-color: transparent;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand-bright);
+    outline-offset: 2px;
+  }
+}
